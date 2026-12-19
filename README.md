@@ -18,8 +18,11 @@ Repo này chứa **phần nguồn của dự án**:
 
 **Chưa gồm trong repo** (nặng/binary, đưa qua GitHub Releases hoặc tải riêng):
 
-- Source gốc KOReader + submodule `luajit-launcher` (upstream
-  `koreader/koreader`; bản build dùng thêm các sửa đổi cục bộ ở cây đó).
+- Source KOReader: nằm ở **submodule `koreader/`** trỏ về fork
+  [`w2weertkl/koreader`](https://github.com/w2weertkl/koreader) nhánh `khosach`
+  (gốc upstream `koreader/koreader` + các sửa cục bộ của dự án; hai submodule
+  con `base` và `luajit-launcher` cũng trỏ về fork `w2weertkl/*` tương ứng).
+  Clone đủ cây build: `git clone --recurse-submodules <repo này>`.
 - Dữ liệu đóng gói `deploy/data/` (model Piper/ASR, từ điển, âm thanh) — nặng,
   tải qua các script fetch trong `deploy/tools/` khi đóng bundle đầy đủ.
 - File APK và keystore ký — **không bao giờ nằm trong repo** (`.gitignore` đã chặn).

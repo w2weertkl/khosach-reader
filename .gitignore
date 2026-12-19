@@ -1,7 +1,6 @@
 # Build output / APK — đưa qua GitHub Releases, không vào repo
 deploy/apk/
 *.apk
-koreader/
 build/
 build-arm/
 install/

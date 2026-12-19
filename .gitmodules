@@ -1,0 +1,4 @@
+[submodule "koreader"]
+	path = koreader
+	url = https://github.com/w2weertkl/koreader.git
+	branch = khosach
