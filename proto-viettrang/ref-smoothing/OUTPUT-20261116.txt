@@ -1,0 +1,26 @@
+PASS  rdp: thẳng 101 điểm → 2
+PASS  rdp: ε=1 KHÔNG khử jitter ±1 xen kẽ (deviation=2>ε) — bài học chọn ε
+PASS  rdp: jitter ±1px ε=2 → gom còn 2 đầu
+PASS  rdp: jitter random ±1 ε=2 → gom mạnh (≤6)
+PASS  rdp: hook thật 5px GIỮ ở ε=2 (≥3 đỉnh)
+PASS  rdp: góc nhọn thật GIỮ đỉnh
+PASS  rdp: endpoint giữ
+PASS  rdp: 0/1/2 điểm không crash
+PASS  rdp: ε=0 giữ nguyên
+PASS  rdp: 5000 điểm không tràn stack
+PASS  cr: ĐI QUA mọi điểm gốc (sai số < 1e-6)
+PASS  cr: 2 điểm → thẳng 2 điểm
+PASS  cr: 0/1 điểm
+PASS  cr: điểm trùng → fallback tuyến tính, không NaN
+PASS  cr: subdivision clamp ≤10/đoạn (200px → ≤21 điểm)
+PASS  cr centripetal: không tự cắt trong đoạn (zigzag 5/20/60px)
+PASS  overshoot: margin ceil(maxgap/3)+0.5 phủ MỌI case (1203 case, 400 random ×3 zoom + 3 structured)
+      overshoot worst ratio = 0.1215 × maxgap (lý thuyết bound ~1/6=0.1667; margin 1/3=0.3333)
+PASS  perf: stamp mượt ≤ 1.5× stamp thô + đỉnh (5000 điểm)
+      5000 điểm → rdp còn 594, path 4919 điểm, stamps 30866 (thô 30950), circles 594
+      smooth 5000 điểm: 39.0 ms/lần (host Lua5.1, tham khảo)
+PASS  perf: smooth 5000 điểm < 100ms host
+PASS  determinism: cùng input → output GIỐNG HỆT (live==committed)
+------------------------------------------------------------
+P3-REF: 20 PASS, 0 FAIL
+REF_EXIT=0

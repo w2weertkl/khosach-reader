@@ -1,0 +1,20 @@
+11-27 04:10:45.704   811   898 E EpdcManager: CU 0
+11-27 04:10:45.725   811  1413 E HWEpdcManager: ### EBAS 0
+11-27 04:14:06.553     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 1-0024 4e00000.ssusb
+11-27 04:25:38.393     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 4e00000.ssusb
+11-27 04:32:39.514     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 4e00000.ssusb
+11-27 04:50:42.393     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 4e00000.ssusb
+11-27 05:15:46.393     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 4e00000.ssusb
+11-27 05:46:21.273     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 1-0024 4e00000.ssusb
+11-27 05:51:22.074     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 4e00000.ssusb
+11-27 05:57:53.113     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 4e00000.ssusb
+11-27 06:02:53.913     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 4e00000.ssusb
+11-27 06:04:24.154     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 4e00000.ssusb
+11-27 06:09:24.952     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 4e00000.ssusb
+11-27 06:10:55.193     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 4e00000.ssusb
+11-27 06:15:55.994     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 4e00000.ssusb
+11-27 06:16:26.074     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 4e00000.ssusb
+11-27 06:22:27.033     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 4e00000.ssusb
+11-27 06:27:27.833     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 4e00000.ssusb
+11-27 06:33:58.874     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 4e00000.ssusb
+11-27 06:34:28.953     0     0 E ONYX    : Pending Wakeup Sources: PowerManagerService.Display drm_epdc_update onyx_charging_lock tcon_update 4e00000.ssusb

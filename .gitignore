@@ -1,0 +1,31 @@
+# Build output / APK — đưa qua GitHub Releases, không vào repo
+deploy/apk/
+*.apk
+koreader/
+build/
+build-arm/
+install/
+install-arm/
+e4-univ/
+e32-univ/
+
+# Dữ liệu đóng gói nặng (model/dict) — tải riêng script fetch
+deploy/data/
+
+# Secret — tuyệt đối không commit
+deploy/keystore/
+.env
+deploy/plugins/my_ai.koplugin/settings.lua
+deploy/plugins/my_ai.koplugin/prompts_user.lua
+*.pass
+*.keystore
+
+# Rác build / backup
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.log
+*.bak
+*.bak-*
+*.tar.gz

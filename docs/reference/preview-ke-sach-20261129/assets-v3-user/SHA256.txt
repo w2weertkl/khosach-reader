@@ -1,0 +1,4 @@
+5afef77d60cda656581b6f0a3a4012130de38425b642111763f20f9b84d763cb  docs/reference/preview-ke-sach-20261129/assets-v3-user/book_overlay.png
+093fb5fd2774e42ee4884376775537f93477e76aaf18f68b4576ba3ba8bb9789  docs/reference/preview-ke-sach-20261129/assets-v3-user/book_ribbon.png
+ac347ad030ba3eef4dc356745cd47f830c2fd21e8049ab479f732a3861f8867e  docs/reference/preview-ke-sach-20261129/assets-v3-user/folder_overlay.png
+0c4fe74f7ab80b9eba124b926909f149f00e63f4379425da2edc181cc33b2855  docs/reference/preview-ke-sach-20261129/assets-v3-user/shelf_row.png

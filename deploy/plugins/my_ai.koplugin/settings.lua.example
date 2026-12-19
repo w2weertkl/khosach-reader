@@ -1,0 +1,20 @@
+-- Mẫu cấu hình plugin AI (my_ai).
+--
+-- Copy thành `settings.lua` trong cùng thư mục rồi điền key, HOẶC để trống và
+-- nhập key ngay trong app: menu "AI Gemini: cài đặt API Key" → "Lưu & kiểm tra"
+-- (nhập 1 lần, lưu trên máy, không cần sửa file).
+-- Đổi model: menu "AI Gemini: chọn model" trong app (không cần sửa file này).
+--
+-- `settings.lua` thật CHỈ nằm trên máy (gitignore) — không commit key vào git.
+--
+-- Các trường:
+--   api_key           : API key từ aistudio.google.com/apikey (để trống = tắt AI)
+--   model             : tên model (2.0-flash đã bị ngừng 06/2026; 429 = hết hạn mức hôm nay)
+--   max_output_tokens : giới hạn output, TÍM CẢ token suy luận
+--   thinking_level    : minimal | low | medium | high (chỉ series 3.x; series 2.x tự tắt thinking)
+return {
+    api_key = "",
+    model = "gemini-3.5-flash-lite",
+    max_output_tokens = 2048,
+    thinking_level = "minimal",
+}

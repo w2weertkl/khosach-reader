@@ -1,0 +1,15 @@
+{
+  "name": "syncbox-worker",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Syncbox inbox API — Cloudflare Worker + D1 + R2 (48h expiry)",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "smoke": "bash test/smoke.sh",
+    "dev": "node test/dev-server.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

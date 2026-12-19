@@ -1,0 +1,8 @@
+ro.product.manufacturer=ONYX
+ro.product.brand=ONYX
+ro.product.model=Tab8C
+ro.product.device=BOOX
+ro.product.name=BOOX
+ro.hardware=qcom
+ro.build.version.sdk=30
+ro.build.display.id=D60_SMT_V02_2022_0309

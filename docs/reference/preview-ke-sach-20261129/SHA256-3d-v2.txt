@@ -1,0 +1,17 @@
+# sha256 — sprite 3D v2 (30/11/2026)
+# tai lap: xem STATE.md / KHAOSAT-KE-SACH-20261129.md §8.4
+58f0d40a46f79ce709f32c74c14194d4b858aca91206d92be4c0b59644af9cb4  render_3d_params.py
+4cd7bf1336973d7d8c1ec9d5aba78badfb3fe11e4b0b3c4fd4bd16a4aa563ba9  render_3d.py
+cc8f4267aa98de91b3dcc92ae1e927679b3be58537b1e5b992db911de91e27ff  render_3d_sprites.py
+749e3ffe923ea1b928d3600042cca8f0dde0b9bf06ed3217a147420d1fc6379a  preview-3d-02.jpg
+6d52ad6b13d8335c7c2f86d9a995221e42dcdc53b79066b8eb3219806b5a82d8  preview-3d-02-zoom.jpg
+b1581fc6736410b83874453dc08c252ab5354f5bdf4ba90e0e27fab72b3aae22  preview-3d-02-vs-mockup.jpg
+c080e48df7d2247cc57ab2ccf6a2bb035c154b9c1a13820240b9f163cff285e2  preview-3d-sprites-v2.jpg
+# kich thuoc
+render_3d_params.py 3526
+render_3d.py 17102
+render_3d_sprites.py 12130
+preview-3d-02.jpg 440899
+preview-3d-02-zoom.jpg 42527
+preview-3d-02-vs-mockup.jpg 769843
+preview-3d-sprites-v2.jpg 248431

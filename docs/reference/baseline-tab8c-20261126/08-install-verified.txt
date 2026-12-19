@@ -1,0 +1,6 @@
+installed_marker=V1.3.49-s2s3-20261126
+bundle_log=deploy bundle installed: V1.3.49-s2s3-20261126 (copied=477 skipped=1)
+patching_failed=0
+appops=MANAGE_EXTERNAL_STORAGE: allow
+eac_entry_before=1 (refresh_mode_3/new_speed, updateMode 2, turbo 5, antiFlicker 21, enable=true)
+eac_entry_after=0

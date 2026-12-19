@@ -1,0 +1,38 @@
+name = "syncbox"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# --- D1: quản lý inbox + devices + rate ---
+[[d1_databases]]
+binding = "DB"
+database_name = "syncbox"
+database_id = "9344a9bc-e20b-4d53-9600-07b7f0cadf0d"
+
+# --- R2: chứa file chờ (lifecycle xoá sau 2 ngày) ---
+[[r2_buckets]]
+binding = "INBOX"
+bucket_name = "syncbox-inbox"
+
+[vars]
+# Caps (đổi được không cần deploy lại code — sửa vars trong dashboard rồi Save)
+MAX_FILES = "400"
+MAX_FILE_MB = "20"        # file không phải sách (notes/pagestrokes/annotations/ai_notes/position)
+MAX_BOOK_MB = "80"        # 1 file sách (epub/pdf/…) — khớp client scan.lua book_file
+MAX_TOTAL_MB = "250"      # tổng 1 gói (sách cắt 50MB × tối đa 5 phần)
+MAX_COVER_KB = "200"      # ảnh bìa Trang tổng/web (client gửi kèm khi publish)
+MAX_CREATES_PER_DAY = "30"
+MAX_PUTS_PER_DAY = "500"
+MAX_DL_PER_DAY = "300"    # tải công khai /v1/pub — rate-limit theo IP
+# Owner Sync: tính theo TỪNG MÁY (nhiều máy cùng nhà chung 1 IP công cộng)
+MAX_OWNER_CREATES_PER_DAY = "120"
+MAX_OWNER_PUTS_PER_DAY = "800"
+INBOX_TTL_SECONDS = "172800"
+
+# Trang web /chiase (P0 — SSR tối giản). Bật = "1" SAU KHI đã thêm Workers Route:
+#   koreader.mdsboox.shop/chiase*
+WEB_ENABLED = "0"
+
+# Tuỳ chọn: dọn D1 hằng ngày (lifecycle R2 đã lo phần file)
+# [triggers]
+# crons = ["17 3 * * *"]

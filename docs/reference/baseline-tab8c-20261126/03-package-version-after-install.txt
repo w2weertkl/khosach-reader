@@ -1,0 +1,4 @@
+    versionCode=122622 minSdk=18 targetSdk=30
+    versionName=v2026.07.2-316-g904011670_2026-11-07
+    firstInstallTime=2026-11-27 06:44:47
+    lastUpdateTime=2026-11-27 06:44:47

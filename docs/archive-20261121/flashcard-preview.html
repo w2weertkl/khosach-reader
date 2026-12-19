@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <!-- LỖI THỜI (2026-11-13): tính năng flashcard đã gỡ khỏi Kho Sách — file chỉ để tham khảo. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kho Sách · Thiết kế thẻ học</title>
+  <style>
+    @font-face{font-family:BeVN;src:url('deploy/fonts/BeVietnamPro-Regular.ttf') format('truetype');font-weight:400}
+    @font-face{font-family:BeVN;src:url('deploy/fonts/BeVietnamPro-SemiBold.ttf') format('truetype');font-weight:600}
+    :root{font-family:BeVN,sans-serif;color:#172823;background:#eef1ed;font-synthesis:none}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;padding:36px 20px}
+    button{font:inherit;cursor:pointer}
+    button:focus-visible{outline:3px solid #d8783f;outline-offset:3px}
+    .page{max-width:1060px;margin:auto;display:grid;grid-template-columns:minmax(230px,320px) minmax(300px,440px);gap:clamp(28px,7vw,100px);justify-content:center;align-items:center;min-height:calc(100vh - 72px)}
+    .intro h1{font-size:clamp(30px,4.5vw,45px);line-height:1.17;letter-spacing:-.045em;margin:18px 0}
+    .intro p{font-size:15px;line-height:1.8;color:#536861;margin:0 0 24px}
+    .eyebrow{font-size:11px;letter-spacing:.18em;font-weight:600;color:#176b64;text-transform:uppercase}
+    .control-label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:#64776f;margin:22px 0 9px}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    .controls button{border:1px solid #cad6cd;background:#fff;color:#39564c;padding:9px 13px;border-radius:9px;font-size:12px;font-weight:600}
+    .controls button[aria-pressed="true"]{background:#173f37;border-color:#173f37;color:#fff}
+    .note{border-top:1px solid #d4ddd4;margin-top:24px!important;padding-top:17px;font-size:12px!important}
+    .reader{--accent:#176b64;--ink:#172823;--sub:#60736a;--surface:#fffefa;--edge:#ccd7cd;--paper:#f5f3ed;--soft:#e6f0e9;--button:#176b64;background:var(--paper);border:1px solid #d5ddd3;border-radius:24px;padding:25px;box-shadow:0 24px 65px #1b40371a;color:var(--ink)}
+    .reader.eink{--accent:#111;--ink:#000;--sub:#333;--surface:#fff;--edge:#000;--paper:#fff;--soft:#fff;--button:#000;border:2px solid #111;box-shadow:none}
+    .appbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 1px 19px;font-weight:600;font-size:13px}
+    .appbar .left{display:flex;align-items:center;gap:9px}
+    .mark{display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--accent);border-radius:7px;color:var(--accent);font-size:15px}
+    .quiet{font-weight:400;font-size:11px;color:var(--sub)}
+    .sheet{display:flex;flex-direction:column;min-height:445px;background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:25px 25px 20px}
+    .eink .sheet{border:2px solid #000;border-radius:9px}
+    .sheet-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:17px;border-bottom:1px solid var(--edge)}
+    .brand{font-size:10px;letter-spacing:.16em;font-weight:600;color:var(--accent)}
+    .chip{border:1px solid var(--edge);border-radius:999px;padding:5px 9px;font-size:10px;font-weight:600;color:var(--accent);white-space:nowrap}
+    .content{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px 0;min-height:290px;overflow-wrap:anywhere}
+    .overline{font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--accent)}
+    .question{font-size:clamp(22px,4vw,27px);font-weight:600;line-height:1.42;letter-spacing:-.035em;margin:0}
+    .question .focus{color:var(--accent)}
+    .detail{font-size:14px;line-height:1.75;color:var(--sub);margin:0;white-space:pre-wrap}
+    .context{background:var(--soft);border-left:3px solid var(--accent);padding:13px 15px;border-radius:0 9px 9px 0;color:var(--ink);font-size:13px;line-height:1.7;white-space:pre-wrap}
+    .eink .context{border:1px solid #000;border-left:4px solid #000;border-radius:0}
+    .footer{border-top:1px solid var(--edge);padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;color:var(--sub)}
+    .book{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+    .count{font-weight:600;color:var(--accent);white-space:nowrap}
+    .actions{display:flex;gap:10px;margin-top:17px}
+    .actions button{min-height:49px;border-radius:11px;font-weight:600;font-size:13px;flex:1;border:1px solid var(--accent);background:var(--button);color:#fff}
+    .actions button.secondary{background:transparent;color:var(--ink)}
+    .eink .actions button{border:2px solid #000;border-radius:5px}
+    .helper{min-height:18px;font-size:11px;text-align:center;color:var(--sub);margin:13px 0 0}
+    .hidden{display:none!important}
+    @media(max-width:720px){body{padding:24px 16px}.page{display:flex;flex-direction:column;align-items:stretch;gap:22px}.intro h1{margin:10px 0;font-size:30px}.intro p{margin-bottom:12px}.control-label{margin-top:14px}.note{margin-top:15px!important}.reader{width:100%;max-width:440px;margin:auto;padding:18px}.sheet{padding:20px;min-height:410px}.content{min-height:265px}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="intro" aria-labelledby="title">
+      <div class="eyebrow">Kho Sách · ý tưởng giao diện</div>
+      <h1 id="title">Học từng ý.<br>Nhớ thật lâu.</h1>
+      <p>Mẫu flashcard chữ: thoáng, dễ đọc và tập trung vào câu hỏi. Nội dung mẫu được dựng trên máy, không gọi AI hay gửi dữ liệu.</p>
+      <div class="control-label">Màn hình</div>
+      <div class="controls" aria-label="Chế độ màn hình">
+        <button type="button" data-theme="color" aria-pressed="true">Màn màu</button>
+        <button type="button" data-theme="eink" aria-pressed="false">E-ink</button>
+      </div>
+      <div class="control-label">Nội dung mẫu</div>
+      <div class="controls" aria-label="Chọn mẫu">
+        <button type="button" data-sample="en" aria-pressed="true">Tiếng Anh</button>
+        <button type="button" data-sample="zh" aria-pressed="false">Tiếng Trung</button>
+        <button type="button" data-sample="vi" aria-pressed="false">Kiến thức</button>
+      </div>
+      <p class="note">Mẫu minh họa trên trình duyệt, không phải ảnh chụp thiết bị. Font chữ Trung phụ thuộc font dự phòng của máy.</p>
+    </section>
+    <section class="reader" id="reader" aria-label="Xem trước thẻ học">
+      <div class="appbar"><div class="left"><span class="mark" aria-hidden="true">K</span><span>Thẻ học</span></div><span class="quiet">Kho Sách</span></div>
+      <article class="sheet" aria-live="polite">
+        <header class="sheet-head"><span class="brand">KHO SÁCH / THẺ HỌC</span><span class="chip" id="kind">TIẾNG ANH</span></header>
+        <div class="content">
+          <div class="overline" id="side">CÂU HỎI</div>
+          <h2 class="question" id="primary"></h2>
+          <p class="detail" id="detail"></p>
+          <div class="context" id="context"></div>
+        </div>
+        <footer class="footer"><span class="book" id="book"></span><span class="count">02 / 12</span></footer>
+      </article>
+      <div class="actions" id="front-actions"><button type="button" id="flip">Xem đáp án</button></div>
+      <div class="actions hidden" id="back-actions"><button type="button" class="secondary" data-rating="again">Chưa nhớ</button><button type="button" data-rating="remember">Nhớ</button></div>
+      <p class="helper" id="helper">Hãy tự trả lời trước khi lật thẻ.</p>
+    </section>
+  </main>
+  <script>
+    'use strict';
+    const samples = {
+      en:{kind:'TIẾNG ANH',book:'Những điều giản dị',front:'“Take for granted” nghĩa là gì?',detail:'Nghĩ về cách dùng trong câu bên dưới.',context:'“We take clean water for granted.”',back:'Coi điều gì là hiển nhiên.',explain:'Không nhận ra hoặc không trân trọng giá trị của điều mình có.',evidence:'ĐOẠN GỐC\n“We take clean water for granted.”'},
+      zh:{kind:'TIẾNG TRUNG',book:'Chuyện nhỏ mỗi ngày',front:'“坚持” nghĩa là gì?',detail:'Nhớ nghĩa của từ trong ngữ cảnh.',context:'“只要坚持，就会有进步。”',back:'坚持 · jiānchí',explain:'Kiên trì; tiếp tục làm một việc, không bỏ cuộc.',evidence:'ĐOẠN GỐC\n“只要坚持，就会有进步。”'},
+      vi:{kind:'KIẾN THỨC',book:'Thế giới của cây xanh',front:'Quang hợp chuyển ánh sáng thành dạng năng lượng nào?',detail:'Tự nhớ câu trả lời trước khi lật thẻ.',context:'“Photosynthesis converts light energy into chemical energy stored in glucose.”',back:'Năng lượng hóa học.',explain:'Theo đoạn văn, năng lượng này được lưu trong glucose.',evidence:'ĐOẠN GỐC\n“light energy into chemical energy stored in glucose”'}
+    };
+    let selected = 'en';
+    let revealed = false;
+    const get = id => document.getElementById(id);
+    function render() {
+      const sample = samples[selected];
+      get('kind').textContent = sample.kind;
+      get('book').textContent = sample.book;
+      get('side').textContent = revealed ? 'ĐÁP ÁN' : 'CÂU HỎI';
+      get('primary').textContent = revealed ? sample.back : sample.front;
+      get('detail').textContent = revealed ? sample.explain : sample.detail;
+      get('context').textContent = revealed ? sample.evidence : sample.context;
+      get('front-actions').classList.toggle('hidden', revealed);
+      get('back-actions').classList.toggle('hidden', !revealed);
+      get('helper').textContent = revealed ? 'Chọn mức ghi nhớ để lên lịch ôn.' : 'Hãy tự trả lời trước khi lật thẻ.';
+    }
+    document.querySelectorAll('[data-theme]').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('[data-theme]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      get('reader').classList.toggle('eink', button.dataset.theme === 'eink');
+    }));
+    document.querySelectorAll('[data-sample]').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('[data-sample]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      selected = button.dataset.sample;
+      revealed = false;
+      render();
+    }));
+    get('flip').addEventListener('click', () => { revealed = true; render(); });
+    document.querySelectorAll('[data-rating]').forEach(button => button.addEventListener('click', () => {
+      get('helper').textContent = 'Đây là bản xem trước — chưa lưu tiến độ.';
+    }));
+    render();
+  </script>
+</body>
+</html>
